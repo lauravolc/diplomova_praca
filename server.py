@@ -20,7 +20,8 @@ from attacks import (
     smart_attack,
 )
 
-PORT = 8001
+
+PORT = int(os.environ.get("PORT", 8001))
 STATIC = os.path.join(os.path.dirname(__file__), "static")
 
 MIME = {
@@ -738,4 +739,4 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print(f"ECC Analyzer — http://localhost:{PORT}")
-    HTTPServer(("localhost", PORT), Handler).serve_forever()
+    HTTPServer(("", PORT), Handler).serve_forever()
